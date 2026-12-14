@@ -3,8 +3,15 @@
   "name": "io.github.yasyarik/wrypix",
   "title": "WryPix \u2014 Animation, Cartoons & Mini-Series Studio",
   "description": "Turnkey 3D/2D animation & Reels mini-series quotes, 2026 video safe zones & WryPix builder links.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://wrypix.com",
+  "icons": [
+    {
+      "src": "https://wrypix.com/static/assets/brand/wrypix-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/yasyarik/wrypix-mcp",
     "source": "github"
