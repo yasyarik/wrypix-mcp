@@ -1,0 +1,212 @@
+{
+  "author": "yasyarik",
+  "authorUrl": "https://github.com/yasyarik",
+  "cloudEndpoint": "https://wrypix.com/mcp",
+  "description": "Official WryPix Animation & Film Studio MCP server proxy (Streamable HTTP https://wrypix.com/mcp)",
+  "homepage": "https://wrypix.com",
+  "identifier": "yasyarik-wrypix-mcp",
+  "name": "WryPix Film & Animation Studio",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "animation",
+    "video-production",
+    "reels",
+    "youtube",
+    "safe-zone",
+    "wrypix"
+  ],
+  "tools": [
+    {
+      "name": "estimate_animation_quote",
+      "title": "Estimate WryPix Animation & Film Quote",
+      "description": "Calculates exact turnkey production pricing (USD and EUR), volume discounts (up to 40%), scene count, delivery ETA, and returns a pre-filled wrypix.com Builder URL for animated cartoons, Reels/TikTok/Shorts mini-series, SaaS/brand explainers, YouTube films, or commercials.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "shorts",
+              "series",
+              "product_ad",
+              "film",
+              "custom"
+            ],
+            "default": "shorts",
+            "description": "Video format: shorts (15-60s Reel/TikTok/Short), series (3-10 episode animated mini-series), product_ad (30s commercial), film (2-5 min YouTube film or explainer), custom."
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "guy_ritchie",
+              "pixar_warm",
+              "luxury_cgi",
+              "neo_noir",
+              "graphic_2d",
+              "yas_satire"
+            ],
+            "default": "guy_ritchie",
+            "description": "Visual style: guy_ritchie, pixar_warm, luxury_cgi, neo_noir, graphic_2d, or yas_satire."
+          },
+          "duration_sec": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 600,
+            "default": 30,
+            "description": "Duration per episode in seconds (e.g. 15, 30, 45, 60, 120, 180, 300)."
+          },
+          "episodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 1,
+            "description": "Number of episodes/videos (3+ unlocks 15-35% volume discounts)."
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1",
+              "multi"
+            ],
+            "default": "9:16",
+            "description": "Aspect ratio: 9:16 vertical, 16:9 widescreen, 1:1 square, or multi (both 9:16 and 16:9)."
+          },
+          "host_mode": {
+            "type": "string",
+            "enum": [
+              "none",
+              "studio_host",
+              "client_host"
+            ],
+            "default": "none",
+            "description": "none (100% animation), studio_host, or client_host (integrates client's likeness inside the animated world from 2 photos)."
+          },
+          "voice_mode": {
+            "type": "string",
+            "enum": [
+              "studio_voice",
+              "client_voice",
+              "multi_cast"
+            ],
+            "default": "studio_voice",
+            "description": "studio_voice (pro narrator), client_voice (1:1 cloned client voice), or multi_cast (speaking character cast)."
+          },
+          "primary_lang": {
+            "type": "string",
+            "default": "EN",
+            "description": "Primary language code (EN, DE, RU, ES, FR, etc.)."
+          },
+          "extra_langs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Two-letter ISO language code for an additional dubbed version (e.g. DE, ES, FR, RU, PT, JA)."
+            },
+            "default": [],
+            "description": "Optional list of extra dubbing languages with lip-sync to add alongside primary_lang (70+ languages supported)."
+          },
+          "cover_poster": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to include custom safe-zone cinema cover art v3 tailored for 9:16 and 3:4 grids."
+          },
+          "master_4k": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to upgrade delivery from 1080p Full HD to 4K Ultra HD mastering."
+          },
+          "rush_24h": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to enable priority 24-hour rush delivery."
+          },
+          "brief": {
+            "type": "string",
+            "default": "",
+            "description": "Optional short 1-2 sentence video concept to pre-fill in the returned WryPix Builder URL."
+          },
+          "ui_lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "ru"
+            ],
+            "default": "en",
+            "description": "Interface language for the returned quote labels and pre-filled WryPix Builder link (en, de, or ru)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_safe_zones",
+      "title": "Check 2026 Social Video Safe Zones",
+      "description": "Returns exact 2026 pixel safe-zone margins and crop guidelines for Instagram Reels (1080x1920), Instagram 3:4 Profile Grid, TikTok, YouTube Shorts, and YouTube 16:9 Thumbnails, plus the link to WryPix's free interactive browser Safe-Zone Checker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "instagram_reels",
+              "instagram_grid_3x4",
+              "tiktok",
+              "youtube_shorts",
+              "youtube_thumbnail",
+              "all"
+            ],
+            "default": "all",
+            "description": "Target platform safe-zone specification to return."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_studio_styles_and_formats",
+      "title": "Get WryPix Animation Styles & Formats",
+      "description": "Returns WryPix's 6 signature animation styles, 5 production formats, starting prices, turnaround times, and links to live video samples and free browser creator tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "ru"
+            ],
+            "default": "en",
+            "description": "Language for the returned studio catalog, style names, and sample links: en (English), de (German), or ru (Russian)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
