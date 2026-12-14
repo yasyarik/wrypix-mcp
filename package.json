@@ -1,0 +1,28 @@
+{
+  "name": "wrypix-mcp",
+  "version": "1.0.0",
+  "description": "Official WryPix Animation & Film Studio MCP server proxy (Streamable HTTP https://wrypix.com/mcp)",
+  "type": "module",
+  "bin": {
+    "wrypix-mcp": "./bin/wrypix-mcp.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yasyarik/wrypix-mcp.git"
+  },
+  "homepage": "https://wrypix.com",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "animation",
+    "video-production",
+    "reels",
+    "youtube",
+    "safe-zone",
+    "wrypix"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
