@@ -1,5 +1,7 @@
 # WryPix MCP Server (`https://wrypix.com/mcp`)
 
+[![mcptry](https://mcptry.com/badge/io.github.yasyarik/wrypix)](https://mcptry.com/servers/io.github.yasyarik/wrypix)
+
 Official Model Context Protocol (MCP) server for **[WryPix — Animation, Cartoons, Mini-Series & Brand Film Studio](https://wrypix.com)**.
 
 Connect WryPix to **ChatGPT Plugins, Claude Desktop, Claude Code, Cursor, Windsurf, or Gemini CLI** to calculate exact turnkey production quotes, inspect 2026 vertical/widescreen social video safe zones, and launch pre-filled animation briefs on [wrypix.com](https://wrypix.com).
