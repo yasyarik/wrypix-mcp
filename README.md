@@ -1,6 +1,6 @@
 # WryPix MCP Server (`https://wrypix.com/mcp`)
 
-[![mcptry](https://mcptry.com/badge/io.github.yasyarik/wrypix)](https://mcptry.com/servers/io.github.yasyarik/wrypix)
+[![mcptry](https://mcptry.com/badge/io.github.yasyarik/wrypix)](https://mcptry.com/servers/io.github.yasyarik/wrypix) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/yasyarik/wrypix-mcp)
 
 Official Model Context Protocol (MCP) server for **[WryPix — Animation, Cartoons, Mini-Series & Brand Film Studio](https://wrypix.com)**.
 
